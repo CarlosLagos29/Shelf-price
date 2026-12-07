@@ -1,0 +1,17 @@
+.git
+.github
+node_modules
+.next
+out
+build
+coverage
+src/generated
+*.tsbuildinfo
+next-env.d.ts
+.env*
+context.md
+plan.md
+credentials.md
+Dockerfile
+docker-compose.yml
+Taskfile.yml
