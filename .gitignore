@@ -40,8 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# env files: se ignoran todos salvo la plantilla
-!.env.example
 
 # prisma client generado (prisma generate)
 /src/generated/
@@ -49,4 +47,3 @@ next-env.d.ts
 # documentos locales de trabajo (no versionados)
 context.md
 plan.md
-credentials.md

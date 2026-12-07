@@ -16,4 +16,4 @@ FROM deps
 RUN mkdir -p .next
 COPY --chown=node:node . .
 EXPOSE 3000
-CMD ["sh", "-c", "npx prisma migrate deploy && npx prisma generate && npm run dev -- --hostname 0.0.0.0"]
+CMD ["sh", "-c", "npx prisma migrate deploy && npx prisma generate && npm run db:sync-users && npm run dev -- --hostname 0.0.0.0"]
