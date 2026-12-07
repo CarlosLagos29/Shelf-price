@@ -1,5 +1,5 @@
 model Product {
-  id         String    @id @default(cuid())
+  id         String    @id @default(uuid(7)) @db.Uuid
   name       String
   code       String?   @unique
   price      Decimal   @db.Decimal(12, 2)

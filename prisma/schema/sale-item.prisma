@@ -1,7 +1,7 @@
 model SaleItem {
-  id        String  @id @default(cuid())
-  saleId    String  @map("sale_id")
-  productId String  @map("product_id")
+  id        String  @id @default(uuid(7)) @db.Uuid
+  saleId    String  @map("sale_id") @db.Uuid
+  productId String  @map("product_id") @db.Uuid
   quantity  Int
   unitPrice Decimal @map("unit_price") @db.Decimal(12, 2)
 

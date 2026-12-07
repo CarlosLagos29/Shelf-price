@@ -61,10 +61,11 @@ tasks:
       - docker compose down --rmi local --volumes --remove-orphans
 
   clear:db:
-    desc: Delete all rows from every table of the local database (keeps the schema and the migration history; Postgres must be running)
+    desc: Delete all rows from every table of the local database and recreate the users from the .env (keeps the schema and the migration history; Postgres and the app must be running)
     prompt: This deletes all the data in the local database. Continue?
     cmds:
       - docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < docker/clear-db.sql
+      - docker compose exec app npm run db:sync-users
 
   db:migrate:
     desc: Create and apply a migration from the schema changes (task db:migrate -- <name>). Runs in the app container
@@ -84,11 +85,17 @@ tasks:
       - docker compose exec app npx prisma migrate status
 
   db:reset:
-    desc: Drop the local database, apply every migration again from scratch and regenerate the client
+    desc: Drop the local database, apply every migration again from scratch, regenerate the client and recreate the users from the .env
     prompt: This drops all the data and recreates the local database from the migrations. Continue?
     cmds:
       - docker compose exec app npx prisma migrate reset --force
       - docker compose exec app npx prisma generate
+      - docker compose exec app npm run db:sync-users
+
+  db:sync-users:
+    desc: Create or update the users defined in the .env (OWNER_*, EMPLOYEE_*) in the local database
+    cmds:
+      - docker compose exec app npm run db:sync-users
 
   psql:
     desc: Open a psql shell on the local database (Postgres must be running)

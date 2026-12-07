@@ -4,13 +4,13 @@ enum SaleStatus {
 }
 
 model Sale {
-  id         String     @id @default(cuid())
-  userId     String     @map("user_id")
+  id         String     @id @default(uuid(7)) @db.Uuid
+  userId     String     @map("user_id") @db.Uuid
   total      Decimal    @db.Decimal(12, 2)
   status     SaleStatus @default(ACTIVE)
   voidedAt   DateTime?  @map("voided_at") @db.Timestamptz
   voidReason String?    @map("void_reason")
-  voidedById String?    @map("voided_by_id")
+  voidedById String?    @map("voided_by_id") @db.Uuid
   createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz
 
   user     User       @relation("SaleSeller", fields: [userId], references: [id], onDelete: Restrict)
