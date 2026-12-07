@@ -66,6 +66,30 @@ tasks:
     cmds:
       - docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < docker/clear-db.sql
 
+  db:migrate:
+    desc: Create and apply a migration from the schema changes (task db:migrate -- <name>). Runs in the app container
+    interactive: true
+    cmds:
+      - docker compose exec app npx prisma migrate dev{{if .CLI_ARGS}} --name {{.CLI_ARGS}}{{end}}
+
+  db:migrate:create:
+    desc: Create a migration without applying it, to edit its SQL first (task db:migrate:create -- <name>)
+    interactive: true
+    cmds:
+      - docker compose exec app npx prisma migrate dev --create-only{{if .CLI_ARGS}} --name {{.CLI_ARGS}}{{end}}
+
+  db:status:
+    desc: Show which migrations are applied in the local database
+    cmds:
+      - docker compose exec app npx prisma migrate status
+
+  db:reset:
+    desc: Drop the local database, apply every migration again from scratch and regenerate the client
+    prompt: This drops all the data and recreates the local database from the migrations. Continue?
+    cmds:
+      - docker compose exec app npx prisma migrate reset --force
+      - docker compose exec app npx prisma generate
+
   psql:
     desc: Open a psql shell on the local database (Postgres must be running)
     interactive: true

@@ -1,0 +1,14 @@
+model Product {
+  id         String    @id @default(cuid())
+  name       String
+  code       String?   @unique
+  price      Decimal   @db.Decimal(12, 2)
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+
+  saleItems SaleItem[]
+
+  @@index([name])
+  @@map("products")
+}

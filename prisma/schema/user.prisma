@@ -1,0 +1,18 @@
+enum Role {
+  OWNER
+  EMPLOYEE
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  sales       Sale[] @relation("SaleSeller")
+  voidedSales Sale[] @relation("SaleVoidedBy")
+
+  @@map("users")
+}

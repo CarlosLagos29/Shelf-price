@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@/styles/globals.scss";
+import "@/front/styles/globals.scss";
 
 export const metadata: Metadata = {
   title: "Shelf-price",
