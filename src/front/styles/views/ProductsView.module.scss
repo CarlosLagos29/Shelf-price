@@ -1,0 +1,62 @@
+@use "@/front/styles/variables" as *;
+@use "@/front/styles/mixins" as *;
+
+.view {
+  display: grid;
+  gap: $space-4;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: $font-size-xl;
+}
+
+.toolbar {
+  display: grid;
+  gap: $space-3;
+
+  @include mq(md) {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.filter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: $space-1;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.filterOption {
+  min-height: calc(#{$tap-target} - #{$space-2});
+  padding: 0 $space-3;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  white-space: nowrap;
+  border-radius: $radius-sm;
+
+  &[aria-pressed="true"] {
+    font-weight: 600;
+    color: $color-primary-contrast;
+    background: $color-primary;
+  }
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+}
