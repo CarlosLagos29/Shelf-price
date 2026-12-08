@@ -1,6 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
+import { Alert } from "@/front/components/Alert";
+import { Button } from "@/front/components/Button";
+import { Field } from "@/front/components/Field";
+import { Input } from "@/front/components/Input";
 import { login } from "@/server/auth/actions";
 import styles from "@/front/styles/views/LoginView.module.scss";
 
@@ -10,13 +14,14 @@ export function LoginView() {
   return (
     <main className={styles.page}>
       <form action={formAction} className={styles.card}>
-        <h1 className={styles.title}>Shelf-price</h1>
-        <p className={styles.subtitle}>Ingresá con tu usuario</p>
+        <div>
+          <h1 className={styles.title}>Shelf-price</h1>
+          <p className={styles.subtitle}>Ingresá con tu usuario</p>
+        </div>
 
-        <label className={styles.field}>
-          <span className={styles.label}>Usuario</span>
-          <input
-            className={styles.input}
+        <Field label="Usuario" htmlFor="username">
+          <Input
+            id="username"
             name="username"
             autoComplete="username"
             autoCapitalize="none"
@@ -25,29 +30,24 @@ export function LoginView() {
             maxLength={120}
             required
           />
-        </label>
+        </Field>
 
-        <label className={styles.field}>
-          <span className={styles.label}>Contraseña</span>
-          <input
-            className={styles.input}
+        <Field label="Contraseña" htmlFor="password">
+          <Input
+            id="password"
             name="password"
             type="password"
             autoComplete="current-password"
             maxLength={200}
             required
           />
-        </label>
+        </Field>
 
-        {state && !state.ok && (
-          <p className={styles.error} role="alert">
-            {state.error}
-          </p>
-        )}
+        {state && !state.ok && <Alert>{state.error}</Alert>}
 
-        <button className={styles.submit} type="submit" disabled={isPending}>
+        <Button type="submit" variant="primary" fullWidth isLoading={isPending}>
           {isPending ? "Ingresando…" : "Ingresar"}
-        </button>
+        </Button>
       </form>
     </main>
   );

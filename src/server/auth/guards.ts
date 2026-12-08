@@ -31,3 +31,8 @@ export async function requireRole(...roles: Role[]) {
   if (!roles.includes(user.role)) redirect(homeForRole(user.role));
   return user;
 }
+
+export async function getAuthorizedUser(...roles: Role[]) {
+  const user = await getCurrentUser();
+  return user && roles.includes(user.role) ? user : null;
+}
