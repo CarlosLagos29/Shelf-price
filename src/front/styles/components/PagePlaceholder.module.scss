@@ -1,20 +1,14 @@
 @use "@/front/styles/variables" as *;
-@use "@/front/styles/mixins" as *;
 
-.main {
+.placeholder {
   display: grid;
   gap: $space-2;
-  padding: $space-4;
-
-  @include mq(md) {
-    padding: $space-8;
-  }
 }
 
 .title {
   font-size: $font-size-xl;
 }
 
-.subtitle {
+.note {
   color: $color-text-muted;
 }
