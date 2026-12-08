@@ -1,7 +1,9 @@
-import { PagePlaceholder } from "@/front/components/PagePlaceholder";
+import { ProductsView } from "@/front/views/ProductsView";
 import { requireRole } from "@/server/auth/guards";
+import { listProducts } from "@/server/products/queries";
 
-export default async function Page() {
+export default async function ProductsPage() {
   await requireRole("OWNER");
-  return <PagePlaceholder title="Productos" phase={5} />;
+  const products = await listProducts();
+  return <ProductsView products={products} />;
 }

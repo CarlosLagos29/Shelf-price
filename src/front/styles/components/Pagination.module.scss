@@ -1,0 +1,19 @@
+@use "@/front/styles/variables" as *;
+
+.pagination {
+  display: flex;
+  gap: $space-3;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  display: grid;
+  font-size: $font-size-sm;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pages {
+  color: $color-text-muted;
+}

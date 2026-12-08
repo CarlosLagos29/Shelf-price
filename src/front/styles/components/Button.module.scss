@@ -1,0 +1,49 @@
+@use "@/front/styles/variables" as *;
+@use "@/front/styles/mixins" as *;
+
+.button {
+  display: inline-flex;
+  gap: $space-2;
+  align-items: center;
+  justify-content: center;
+  min-height: $tap-target;
+  padding: 0 $space-4;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &[aria-busy="true"] {
+    cursor: progress;
+  }
+}
+
+.primary {
+  color: $color-primary-contrast;
+  background: $color-primary;
+}
+
+.secondary {
+  color: $color-text;
+  background: $color-surface;
+  border-color: $color-border;
+}
+
+.danger {
+  color: $color-primary-contrast;
+  background: $color-danger;
+}
+
+.ghost {
+  color: $color-primary;
+  background: transparent;
+}
+
+.fullWidth {
+  width: 100%;
+}

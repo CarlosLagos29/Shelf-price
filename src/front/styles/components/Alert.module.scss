@@ -1,0 +1,18 @@
+@use "@/front/styles/variables" as *;
+@use "@/front/styles/mixins" as *;
+
+.alert {
+  padding: $space-2 $space-3;
+  font-size: $font-size-sm;
+  border-radius: $radius-md;
+}
+
+.error {
+  color: $color-danger;
+  background: rgb($color-danger, 8%);
+}
+
+.success {
+  color: $color-success;
+  background: rgb($color-success, 8%);
+}
