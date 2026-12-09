@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import { ROUTES } from "@/common/routes";
 import { productIdSchema, productInputSchema } from "@/common/schemas/product";
@@ -8,6 +8,7 @@ import type { ActionResult } from "@/common/types";
 import { Prisma } from "@/generated/prisma/client";
 import { getAuthorizedUser } from "@/server/auth/guards";
 import { prisma } from "@/server/db/prisma";
+import { CATALOG_TAG } from "@/server/products/queries";
 
 const FORBIDDEN = "No tenés permiso para hacer esto.";
 const NOT_FOUND = "El producto no existe.";
@@ -38,6 +39,7 @@ async function nameTakenError(name: string): Promise<ActionResult<never>> {
 }
 
 function revalidateProducts() {
+  revalidateTag(CATALOG_TAG, { expire: 0 });
   revalidatePath(ROUTES.adminProducts);
   revalidatePath(ROUTES.prices);
 }

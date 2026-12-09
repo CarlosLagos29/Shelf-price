@@ -3,7 +3,6 @@ import type { Role } from "@/generated/prisma/enums";
 export const ROUTES = {
   login: "/login",
   prices: "/prices",
-  sale: "/sale",
   mySales: "/my-sales",
   adminProducts: "/admin/products",
   adminSales: "/admin/sales",

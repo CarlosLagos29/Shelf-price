@@ -8,7 +8,6 @@ const NAV_ITEMS: { href: string; label: string; roles: Role[] }[] = [
   { href: ROUTES.adminProducts, label: "Productos", roles: ["OWNER"] },
   { href: ROUTES.adminSales, label: "Ventas", roles: ["OWNER"] },
   { href: ROUTES.prices, label: "Precios", roles: ["OWNER", "EMPLOYEE"] },
-  { href: ROUTES.sale, label: "Vender", roles: ["OWNER", "EMPLOYEE"] },
   { href: ROUTES.mySales, label: "Mis ventas", roles: ["OWNER", "EMPLOYEE"] },
 ];
 

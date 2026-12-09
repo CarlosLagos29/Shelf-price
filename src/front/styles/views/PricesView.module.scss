@@ -1,0 +1,19 @@
+@use "@/front/styles/variables" as *;
+
+.view {
+  display: grid;
+  gap: $space-4;
+}
+
+.title {
+  font-size: $font-size-xl;
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,29 @@
+@use "@/front/styles/variables" as *;
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid $color-primary;
+  border-radius: $radius-md;
+}
+
+.step {
+  width: $tap-target;
+  height: $tap-target;
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $color-primary;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.quantity {
+  min-width: 2.5ch;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

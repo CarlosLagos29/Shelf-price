@@ -1,7 +1,9 @@
-import { PagePlaceholder } from "@/front/components/PagePlaceholder";
+import { PricesView } from "@/front/views/PricesView";
 import { requireRole } from "@/server/auth/guards";
+import { getCatalog } from "@/server/products/queries";
 
-export default async function Page() {
+export default async function PricesPage() {
   await requireRole("OWNER", "EMPLOYEE");
-  return <PagePlaceholder title="Precios" phase={6} />;
+  const catalog = await getCatalog();
+  return <PricesView catalog={catalog} />;
 }
