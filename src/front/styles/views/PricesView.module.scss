@@ -5,6 +5,35 @@
   gap: $space-4;
 }
 
+.withBar {
+  padding-bottom: calc(#{$tap-target} + #{$space-8});
+}
+
+.saleBar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  gap: $space-3;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3 $space-4;
+  padding-bottom: calc(#{$space-3} + env(safe-area-inset-bottom));
+  background: $color-surface;
+  border-top: 1px solid $color-border;
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 6%);
+}
+
+.saleBarSummary {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    font-size: $font-size-lg;
+  }
+}
+
 .title {
   font-size: $font-size-xl;
 }

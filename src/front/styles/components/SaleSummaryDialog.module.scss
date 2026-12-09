@@ -1,0 +1,77 @@
+@use "@/front/styles/variables" as *;
+
+.lines {
+  display: grid;
+  max-height: 50dvh;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  gap: $space-3;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3 0;
+
+  & + & {
+    border-top: 1px solid $color-border;
+  }
+}
+
+.info {
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  flex-shrink: 0;
+  gap: $space-1;
+  align-items: center;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $tap-target;
+  height: $tap-target;
+  color: $color-danger;
+  border-radius: $radius-md;
+
+  &:hover {
+    background: rgb($color-danger, 8%);
+  }
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  color: $color-text-muted;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: $space-3;
+  font-size: $font-size-lg;
+  font-weight: 700;
+  border-top: 2px solid $color-border;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  justify-content: flex-end;
+}

@@ -1,0 +1,82 @@
+@use "@/front/styles/variables" as *;
+
+.view {
+  display: grid;
+  gap: $space-4;
+}
+
+.title {
+  font-size: $font-size-xl;
+}
+
+.dayPicker {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: $space-2;
+}
+
+.summary {
+  display: grid;
+  gap: $space-1;
+  padding: $space-4;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.dayLabel {
+  color: $color-text-muted;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  align-items: baseline;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    font-size: $font-size-xl;
+  }
+}
+
+.saleHeader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: baseline;
+}
+
+.time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.voidedTotal {
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  padding: 0 $space-2;
+  font-size: $font-size-sm;
+  color: $color-danger;
+  background: rgb($color-danger, 8%);
+  border-radius: $radius-sm;
+}
+
+.items {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  overflow-wrap: anywhere;
+}

@@ -20,3 +20,16 @@ export type Catalog = {
   version: string;
   items: CatalogItem[];
 };
+
+export type CreateSaleResult =
+  | ActionResult<{ saleId: string; total: string }>
+  | { ok: false; code: "PRICES_CHANGED"; error: string }
+  | { ok: false; code: "UNAVAILABLE"; error: string; unavailableIds: string[] };
+
+export type SaleListItem = {
+  id: string;
+  createdAt: string;
+  total: string;
+  voided: boolean;
+  items: { name: string; quantity: number }[];
+};
