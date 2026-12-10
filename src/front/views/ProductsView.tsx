@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { formatARS } from "@/common/money";
-import { capitalizeFirst, matchesSearch } from "@/common/text";
-import type { ProductListItem } from "@/common/types";
+import { PAGE_SIZE } from "@/common/pagination";
+import { capitalizeFirst } from "@/common/text";
+import type { Page, ProductListItem } from "@/common/types";
 import { Alert } from "@/front/components/Alert";
 import { Button } from "@/front/components/Button";
 import { ConfirmDialog } from "@/front/components/ConfirmDialog";
@@ -11,54 +12,41 @@ import { Input } from "@/front/components/Input";
 import { List, ListEmpty, ListItem } from "@/front/components/List";
 import { Pagination } from "@/front/components/Pagination";
 import { ProductFormDialog } from "@/front/components/ProductFormDialog";
+import { useDebouncedSearch, useUrlParams } from "@/front/hooks/useUrlParams";
 import { archiveProduct, unarchiveProduct } from "@/server/products/actions";
 import styles from "@/front/styles/views/ProductsView.module.scss";
 
 type ProductsViewProps = {
-  products: ProductListItem[];
+  products: Page<ProductListItem>;
+  query: string;
+  showArchived: boolean;
+  activeCount: number;
+  archivedCount: number;
 };
-
-const PAGE_SIZE = 20;
 
 type Message = { variant: "success" | "error"; text: string };
 
-export function ProductsView({ products }: ProductsViewProps) {
-  const [query, setQuery] = useState("");
-  const [showArchived, setShowArchived] = useState(false);
-  const [requestedPage, setRequestedPage] = useState(1);
+export function ProductsView({
+  products,
+  query: urlQuery,
+  showArchived,
+  activeCount,
+  archivedCount,
+}: ProductsViewProps) {
+  const { setParams } = useUrlParams();
+  const [query, setQuery] = useDebouncedSearch(urlQuery);
   const [editing, setEditing] = useState<ProductListItem | "new" | null>(null);
   const [archiving, setArchiving] = useState<ProductListItem | null>(null);
   const [message, setMessage] = useState<Message | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const activeCount = products.filter((product) => !product.archived).length;
-  const archivedCount = products.length - activeCount;
-
-  const visibleProducts = useMemo(
-    () =>
-      products.filter(
-        (product) => product.archived === showArchived && matchesSearch(product.name, query),
-      ),
-    [products, showArchived, query],
-  );
-
-  const totalPages = Math.max(1, Math.ceil(visibleProducts.length / PAGE_SIZE));
-  const page = Math.min(requestedPage, totalPages);
-  const pageProducts = visibleProducts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-
-  function changeQuery(value: string) {
-    setQuery(value);
-    setRequestedPage(1);
-  }
-
   function changeFilter(archived: boolean) {
-    setShowArchived(archived);
-    setRequestedPage(1);
+    setParams({ status: archived ? "archived" : null, page: null });
   }
 
   function emptyMessage() {
-    if (query.trim()) return `No hay productos que coincidan con "${query.trim()}".`;
+    if (urlQuery) return `No hay productos que coincidan con "${urlQuery}".`;
     return showArchived ? "No hay productos archivados." : "Todavía no hay productos.";
   }
 
@@ -100,7 +88,7 @@ export function ProductsView({ products }: ProductsViewProps) {
           placeholder="Buscar producto"
           aria-label="Buscar producto"
           value={query}
-          onChange={(event) => changeQuery(event.target.value)}
+          onChange={(event) => setQuery(event.target.value)}
         />
         <div className={styles.filter} role="group" aria-label="Estado">
           <button
@@ -124,11 +112,11 @@ export function ProductsView({ products }: ProductsViewProps) {
 
       {message && <Alert variant={message.variant}>{message.text}</Alert>}
 
-      {visibleProducts.length === 0 ? (
+      {products.total === 0 ? (
         <ListEmpty>{emptyMessage()}</ListEmpty>
       ) : (
         <List>
-          {pageProducts.map((product) => (
+          {products.items.map((product) => (
             <ListItem
               key={product.id}
               muted={product.archived}
@@ -157,15 +145,7 @@ export function ProductsView({ products }: ProductsViewProps) {
         </List>
       )}
 
-      <Pagination
-        page={page}
-        pageSize={PAGE_SIZE}
-        total={visibleProducts.length}
-        onPageChange={(next) => {
-          setRequestedPage(next);
-          window.scrollTo({ top: 0 });
-        }}
-      />
+      <Pagination page={products.page} pageSize={PAGE_SIZE} total={products.total} />
 
       {editing && (
         <ProductFormDialog

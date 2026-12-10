@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import type { Catalog, ProductListItem } from "@/common/types";
+import type { ProductCatalog } from "@/common/types";
 import { prisma } from "@/server/db/prisma";
 
 export const CATALOG_TAG = "catalog";
@@ -9,21 +9,6 @@ const nameCollator = new Intl.Collator("es", { sensitivity: "base", numeric: tru
 
 function byName(a: { name: string }, b: { name: string }) {
   return nameCollator.compare(a.name, b.name);
-}
-
-export async function listProducts(): Promise<ProductListItem[]> {
-  const products = await prisma.product.findMany({
-    select: { id: true, name: true, price: true, archivedAt: true },
-  });
-
-  return products
-    .map((product) => ({
-      id: product.id,
-      name: product.name,
-      price: product.price.toFixed(2),
-      archived: product.archivedAt !== null,
-    }))
-    .sort(byName);
 }
 
 async function readCatalogVersion() {
@@ -35,13 +20,12 @@ export const getCatalogVersion = unstable_cache(readCatalogVersion, ["catalog-ve
   tags: [CATALOG_TAG],
 });
 
-export const getCatalog = unstable_cache(
-  async (): Promise<Catalog> => {
+export const getProductCatalog = unstable_cache(
+  async (): Promise<ProductCatalog> => {
     const [version, products] = await Promise.all([
       readCatalogVersion(),
       prisma.product.findMany({
-        where: { archivedAt: null },
-        select: { id: true, name: true, price: true },
+        select: { id: true, name: true, price: true, archivedAt: true },
       }),
     ]);
 
@@ -52,10 +36,11 @@ export const getCatalog = unstable_cache(
           id: product.id,
           name: product.name,
           price: product.price.toFixed(2),
+          archived: product.archivedAt !== null,
         }))
         .sort(byName),
     };
   },
-  ["catalog"],
+  ["product-catalog"],
   { tags: [CATALOG_TAG] },
 );

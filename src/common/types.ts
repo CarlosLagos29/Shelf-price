@@ -21,6 +21,17 @@ export type Catalog = {
   items: CatalogItem[];
 };
 
+export type ProductCatalog = {
+  version: string;
+  items: ProductListItem[];
+};
+
+export type Page<T> = {
+  items: T[];
+  page: number;
+  total: number;
+};
+
 export type CreateSaleResult =
   | ActionResult<{ saleId: string; total: string }>
   | { ok: false; code: "PRICES_CHANGED"; error: string }
