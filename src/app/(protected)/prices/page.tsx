@@ -24,6 +24,7 @@ export default async function PricesPage({ searchParams }: PricesPageProps) {
       query={query}
       version={version}
       userId={user.id}
+      canSell={user.role === "EMPLOYEE"}
     />
   );
 }

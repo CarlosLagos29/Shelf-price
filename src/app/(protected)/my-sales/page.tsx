@@ -1,17 +1,19 @@
 import { isValidDay, todayInTZ } from "@/common/dates";
+import { parsePage, readParam, type SearchParamValue } from "@/common/pagination";
 import { MySalesView } from "@/front/views/MySalesView";
 import { requireRole } from "@/server/auth/guards";
 import { listUserSalesForDay } from "@/server/sales/queries";
 
 type MySalesPageProps = {
-  searchParams: Promise<{ date?: string | string[] }>;
+  searchParams: Promise<{ date?: SearchParamValue; page?: SearchParamValue }>;
 };
 
 export default async function MySalesPage({ searchParams }: MySalesPageProps) {
-  const user = await requireRole("OWNER", "EMPLOYEE");
-  const { date } = await searchParams;
+  const user = await requireRole("EMPLOYEE");
+  const params = await searchParams;
+  const date = readParam(params.date);
   const today = todayInTZ();
-  const day = typeof date === "string" && isValidDay(date) && date <= today ? date : today;
-  const sales = await listUserSalesForDay(user.id, day);
-  return <MySalesView key={day} day={day} today={today} sales={sales} />;
+  const day = isValidDay(date) && date <= today ? date : today;
+  const { sales, summary } = await listUserSalesForDay(user.id, day, parsePage(params.page));
+  return <MySalesView day={day} today={today} sales={sales} summary={summary} />;
 }

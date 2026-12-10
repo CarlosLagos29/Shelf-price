@@ -10,7 +10,7 @@ import { getAuthorizedUser } from "@/server/auth/guards";
 import { prisma } from "@/server/db/prisma";
 
 export async function createSale(input: CreateSaleInput): Promise<CreateSaleResult> {
-  const user = await getAuthorizedUser("OWNER", "EMPLOYEE");
+  const user = await getAuthorizedUser("EMPLOYEE");
   if (!user) return { ok: false, error: "No tenés permiso para hacer esto." };
 
   const parsed = createSaleSchema.safeParse(input);

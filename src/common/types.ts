@@ -44,3 +44,9 @@ export type SaleListItem = {
   voided: boolean;
   items: { name: string; quantity: number }[];
 };
+
+export type SalesDaySummary = {
+  total: string;
+  count: number;
+  voidedCount: number;
+};

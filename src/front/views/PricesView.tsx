@@ -29,6 +29,7 @@ type PricesViewProps = {
   query: string;
   version: string;
   userId: string;
+  canSell: boolean;
 };
 
 function removedText(count: number) {
@@ -37,7 +38,13 @@ function removedText(count: number) {
     : `${count} productos de la venta ya no están disponibles y se quitaron.`;
 }
 
-export function PricesView({ products, query: urlQuery, version, userId }: PricesViewProps) {
+export function PricesView({
+  products,
+  query: urlQuery,
+  version,
+  userId,
+  canSell,
+}: PricesViewProps) {
   const [query, setQuery] = useDebouncedSearch(urlQuery);
   const [lines, setLines] = useState<SaleLine[]>([]);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -164,7 +171,7 @@ export function PricesView({ products, query: urlQuery, version, userId }: Price
               <ListItem
                 key={item.id}
                 actions={
-                  quantity === 0 ? (
+                  !canSell ? null : quantity === 0 ? (
                     <Button variant="primary" onClick={() => setQuantity(item, 1)}>
                       Sumar
                     </Button>

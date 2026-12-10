@@ -13,12 +13,13 @@ export function parsePage(value: SearchParamValue) {
   return Number.isSafeInteger(page) && page > 0 ? page : 1;
 }
 
-export function paginate<T>(items: T[], requestedPage: number): Page<T> {
-  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+export function pageWindow(total: number, requestedPage: number) {
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const page = Math.min(requestedPage, totalPages);
-  return {
-    items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
-    page,
-    total: items.length,
-  };
+  return { page, skip: (page - 1) * PAGE_SIZE, take: PAGE_SIZE };
+}
+
+export function paginate<T>(items: T[], requestedPage: number): Page<T> {
+  const { page, skip, take } = pageWindow(items.length, requestedPage);
+  return { items: items.slice(skip, skip + take), page, total: items.length };
 }

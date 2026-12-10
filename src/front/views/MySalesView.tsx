@@ -1,39 +1,29 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { addDays, formatLongDay, formatTime } from "@/common/dates";
-import { centsToAmount, formatARS, toCents } from "@/common/money";
+import { formatARS } from "@/common/money";
+import { PAGE_SIZE } from "@/common/pagination";
 import { ROUTES } from "@/common/routes";
 import { capitalizeFirst } from "@/common/text";
-import type { SaleListItem } from "@/common/types";
+import type { Page, SaleListItem, SalesDaySummary } from "@/common/types";
 import { Button } from "@/front/components/Button";
 import { Input } from "@/front/components/Input";
 import { List, ListEmpty, ListItem } from "@/front/components/List";
 import { Pagination } from "@/front/components/Pagination";
 import styles from "@/front/styles/views/MySalesView.module.scss";
 
-const PAGE_SIZE = 20;
-
 type MySalesViewProps = {
   day: string;
   today: string;
-  sales: SaleListItem[];
+  sales: Page<SaleListItem>;
+  summary: SalesDaySummary;
 };
 
-export function MySalesView({ day, today, sales }: MySalesViewProps) {
+export function MySalesView({ day, today, sales, summary }: MySalesViewProps) {
   const router = useRouter();
-  const [requestedPage, setRequestedPage] = useState(1);
-
-  const activeSales = sales.filter((sale) => !sale.voided);
-  const totalCents = activeSales.reduce((sum, sale) => sum + toCents(sale.total), 0);
-
-  const totalPages = Math.max(1, Math.ceil(sales.length / PAGE_SIZE));
-  const page = Math.min(requestedPage, totalPages);
-  const pageSales = sales.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   function goToDay(next: string) {
-    setRequestedPage(1);
     router.push(next === today ? ROUTES.mySales : `${ROUTES.mySales}?date=${next}`);
   }
 
@@ -67,20 +57,20 @@ export function MySalesView({ day, today, sales }: MySalesViewProps) {
           {formatLongDay(day)}
         </p>
         <p className={styles.totals}>
-          <strong>{formatARS(centsToAmount(totalCents))}</strong>
+          <strong>{formatARS(summary.total)}</strong>
           <span>
-            {activeSales.length} {activeSales.length === 1 ? "venta" : "ventas"}
-            {sales.length > activeSales.length &&
-              ` · ${sales.length - activeSales.length} anulada${sales.length - activeSales.length === 1 ? "" : "s"}`}
+            {summary.count} {summary.count === 1 ? "venta" : "ventas"}
+            {summary.voidedCount > 0 &&
+              ` · ${summary.voidedCount} anulada${summary.voidedCount === 1 ? "" : "s"}`}
           </span>
         </p>
       </div>
 
-      {sales.length === 0 ? (
+      {sales.total === 0 ? (
         <ListEmpty>No hay ventas este día.</ListEmpty>
       ) : (
         <List>
-          {pageSales.map((sale) => (
+          {sales.items.map((sale) => (
             <ListItem key={sale.id} muted={sale.voided}>
               <p className={styles.saleHeader}>
                 <span className={styles.time}>{formatTime(sale.createdAt)}</span>
@@ -99,15 +89,7 @@ export function MySalesView({ day, today, sales }: MySalesViewProps) {
         </List>
       )}
 
-      <Pagination
-        page={page}
-        pageSize={PAGE_SIZE}
-        total={sales.length}
-        onPageChange={(next) => {
-          setRequestedPage(next);
-          window.scrollTo({ top: 0 });
-        }}
-      />
+      <Pagination page={sales.page} pageSize={PAGE_SIZE} total={sales.total} />
     </section>
   );
 }
