@@ -24,3 +24,5 @@ export const createSaleSchema = z.object({
 });
 
 export type CreateSaleInput = z.input<typeof createSaleSchema>;
+
+export const cartProductIdsSchema = z.array(z.uuid()).max(SALE_MAX_ITEMS);

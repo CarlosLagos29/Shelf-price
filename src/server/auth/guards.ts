@@ -21,9 +21,9 @@ export const getCurrentUser = cache(async () => {
 });
 
 export async function requireUser() {
-  const user = await getCurrentUser();
-  if (!user) redirect(ROUTES.login);
-  return user;
+  const session = await getSession();
+  if (!session) redirect(ROUTES.login);
+  return { id: session.userId, username: session.username, role: session.role };
 }
 
 export async function requireRole(...roles: Role[]) {

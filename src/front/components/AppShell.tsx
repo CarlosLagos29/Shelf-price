@@ -1,6 +1,6 @@
 import type { Role } from "@/generated/prisma/enums";
 import { ROUTES } from "@/common/routes";
-import { logout } from "@/server/auth/actions";
+import { AccountControls } from "@/front/components/AccountControls";
 import { NavLink } from "@/front/components/NavLink";
 import styles from "@/front/styles/components/AppShell.module.scss";
 
@@ -12,7 +12,7 @@ const NAV_ITEMS: { href: string; label: string; roles: Role[] }[] = [
 ];
 
 type AppShellProps = {
-  user: { username: string; role: Role };
+  user: { id: string; username: string; role: Role };
   children: React.ReactNode;
 };
 
@@ -24,14 +24,7 @@ export function AppShell({ user, children }: AppShellProps) {
       <header className={styles.header}>
         <div className={styles.bar}>
           <span className={styles.brand}>Shelf-price</span>
-          <div className={styles.account}>
-            <span className={styles.username}>{user.username}</span>
-            <form action={logout}>
-              <button className={styles.logout} type="submit">
-                Salir
-              </button>
-            </form>
-          </div>
+          <AccountControls userId={user.id} username={user.username} />
         </div>
         <nav className={styles.nav} aria-label="Principal">
           {items.map((item) => (

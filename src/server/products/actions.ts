@@ -4,11 +4,12 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import { ROUTES } from "@/common/routes";
 import { productIdSchema, productInputSchema } from "@/common/schemas/product";
-import type { ActionResult } from "@/common/types";
+import { cartProductIdsSchema } from "@/common/schemas/sale";
+import type { ActionResult, CatalogItem } from "@/common/types";
 import { Prisma } from "@/generated/prisma/client";
-import { getAuthorizedUser } from "@/server/auth/guards";
+import { getAuthorizedUser, getSession } from "@/server/auth/guards";
 import { prisma } from "@/server/db/prisma";
-import { CATALOG_TAG } from "@/server/products/queries";
+import { CATALOG_TAG, getProductCatalog } from "@/server/products/queries";
 
 const FORBIDDEN = "No tenés permiso para hacer esto.";
 const NOT_FOUND = "El producto no existe.";
@@ -119,4 +120,16 @@ export async function archiveProduct(productId: string): Promise<ActionResult> {
 
 export async function unarchiveProduct(productId: string): Promise<ActionResult> {
   return setArchived(productId, false);
+}
+
+export async function getCartItems(productIds: string[]): Promise<CatalogItem[]> {
+  if (!(await getSession())) return [];
+  const parsed = cartProductIdsSchema.safeParse(productIds);
+  if (!parsed.success) return [];
+
+  const wanted = new Set(parsed.data);
+  const { items } = await getProductCatalog();
+  return items
+    .filter((product) => !product.archived && wanted.has(product.id))
+    .map(({ id, name, price }) => ({ id, name, price }));
 }
