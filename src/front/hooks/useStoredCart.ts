@@ -16,7 +16,7 @@ const storedCartSchema = z.object({
 
 export type StoredCartItem = z.infer<typeof storedCartSchema>["items"][number];
 
-function readStoredCart(key: string) {
+export function readStoredCart(key: string) {
   try {
     const parsed = storedCartSchema.safeParse(JSON.parse(localStorage.getItem(key) ?? "null"));
     if (parsed.success && Date.now() - parsed.data.savedAt <= STORED_CART_TTL_MS) {

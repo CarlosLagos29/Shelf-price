@@ -114,7 +114,12 @@ tasks:
     cmds:
       - npm run format
 
+  test:
+    desc: Run the unit tests (Vitest)
+    cmds:
+      - npm run test
+
   check:
-    desc: Run lint, format check and typecheck (run before every commit)
+    desc: Run lint, format check, typecheck and unit tests (run before every commit)
     cmds:
       - npm run check
